@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "X GIF 下载器",
+  "version": "1.0.0",
+  "description": "在 x.com / twitter.com 上一键下载 GIF：真 GIF 原样保存，MP4(X 把 GIF 转成的视频)在本地转换为动图 GIF，全程不上传任何服务器。",
+  "minimum_chrome_version": "109",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["downloads", "storage", "offscreen"],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://*.x.com/*",
+    "https://twitter.com/*",
+    "https://*.twitter.com/*",
+    "https://video.twimg.com/*",
+    "https://pbs.twimg.com/*",
+    "https://cdn.syndication.twimg.com/*"
+  ],
+  "background": { "service_worker": "dist/background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://*.x.com/*", "https://twitter.com/*", "https://*.twitter.com/*"],
+      "js": ["dist/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "X GIF 下载器 设置",
+    "default_popup": "options.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": false },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

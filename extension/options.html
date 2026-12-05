@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>X GIF 下载器 设置</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<h1>X GIF 下载器</h1>
+<label>最大宽度
+  <select id="maxWidth"><option value="320">320 px</option><option value="480">480 px</option><option value="640">640 px</option></select>
+</label>
+<label>帧率 (5–20 fps)
+  <input id="fps" type="number" min="5" max="20" step="1">
+</label>
+<label>最大时长 (秒，1–60)
+  <input id="maxDuration" type="number" min="1" max="60" step="1">
+</label>
+<label>源视频大小上限 (MB，1–200)
+  <input id="maxSourceMB" type="number" min="1" max="200" step="1">
+</label>
+<p class="hint">宽度越大、帧率越高、时长越长，GIF 越大、转换越慢。视频超过时长上限时，会提示“视频过长”并可只转换前 N 秒。</p>
+<div class="row">
+  <button id="save">保存</button>
+  <button id="reset" class="sec">恢复默认</button>
+  <span id="status"></span>
+</div>
+<p class="hint">所有转换均在本机浏览器内完成，不会上传任何数据。</p>
+<script src="dist/options.js"></script>
+</body>
+</html>

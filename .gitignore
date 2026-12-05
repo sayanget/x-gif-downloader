@@ -1,0 +1,15 @@
+# dependencies
+tools/node_modules/
+
+# local e2e TLS certs (never commit private keys)
+tools/test/.certs/
+*.pem
+
+# generated / bulky test fixtures
+tools/test/out-core.gif
+tools/test/long.mp4
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
